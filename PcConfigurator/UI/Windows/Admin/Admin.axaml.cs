@@ -27,28 +27,15 @@ internal partial class AdminWindow : Window
         return textBoxes;
     }
 
-    private Dictionary<string, List<string>> GetValues()
-    {   
-        Dictionary<string, List<string>> data = new();
-
-        data["Valid"] = new List<string>();
-        data["Problem"] =  new List<string>();
-
+    private Dictionary<string, string> GetValues()
+    {
+        Dictionary<string, string> data = new();
+        var columns = TablesMeta.FirstOrDefault(table => table.TableName == SelectTable)?.Properties;
         foreach (var textbox in GetTexboxes())
         {
-            if (!string.IsNullOrEmpty(textbox.Text))
-            {
-                data["Valid"].Add(textbox.Text.Trim());
-            }
-            else
-            {
-                var problem_value = textbox?.Tag?.ToString();
-
-                if (problem_value is not null)
-                {
-                    data["Problem"].Add(problem_value);
-                }
-            }
+            if (textbox.Tag is string column && columns?.Contains(column) == true &&
+                !string.IsNullOrWhiteSpace(textbox.Text))
+                data[column] = textbox.Text.Trim();
         }
 
         return data;
@@ -77,12 +64,13 @@ internal partial class AdminWindow : Window
             
             if (table == "users")
             {
-                var filled = GetTexboxes().Where(t => !string.IsNullOrEmpty(t.Text)).ToList();
-                var passwordIndex = filled.FindIndex(t => t.Tag?.ToString() == "password");
+                if (!data.TryGetValue("password", out var password))
+                {
+                    ChangeStatusBar("Введите пароль.", false);
+                    return;
+                }
 
-                if (passwordIndex < 0) { ChangeStatusBar("Введите пароль.", false); return; }
-
-                data["Valid"][passwordIndex] = Crypt.HashPassword(data["Valid"][passwordIndex]);
+                data["password"] = Crypt.HashPassword(password);
             }
 
             var (result, comment) = await RecordManager.AddRecord(data, table);
