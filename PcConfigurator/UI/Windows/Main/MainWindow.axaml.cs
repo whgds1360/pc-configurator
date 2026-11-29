@@ -62,11 +62,24 @@ internal partial class MainWindow : Window
 
         var button = (Button)sender!;
         button.IsEnabled = false;
-        
-        var result = await DeleteConfigs.DeleteOneConfiguration(id: id);    
-
-         
-
-        button.IsEnabled = true;
+        try
+        {
+            var (success, comment) = await DeleteConfigs.DeleteOneConfiguration(id: id);
+            if (success)
+            {
+                Configuration.Children.Remove(selected);
+                if (_currentConfiguration == selected) _currentConfiguration = null;
+            }
+            ConfigStatus.Content = comment;
+        }
+        catch (Exception error)
+        {
+            Debug.WriteLine($"Ошибка удаления: {error.Message}");
+            ConfigStatus.Content = "Ошибка удаления";
+        }
+        finally
+        {
+            button.IsEnabled = true;
+        }
     }
 }
