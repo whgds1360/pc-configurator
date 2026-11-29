@@ -307,9 +307,14 @@ internal partial class ConfiguratorWindow : Window
             message += "- Блока питания недостаточно для питания видеокарты\n";
         }
 
-        if (!CompatibilityManager.CheckSoketCooling(selectedCooler: cooler, selectedMotherboard: motherboard))
+        if (!CompatibilityManager.CheckSoketCooling(selectedCooler: cooler, selectedCpu: cpu))
         {
             message += "- Сокет кулера не подходит к сокету процессора\n";
+        }
+
+        if (cooler.TdpCooling < cpu.TDP)
+        {
+            message += "- Недостаточная мощность охлаждения процессора\n";
         }
 
         if (string.IsNullOrEmpty(message))

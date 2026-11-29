@@ -68,17 +68,9 @@ internal class CompatibilityManager
         }
     }
 
-    public static bool CheckSoketCooling(Motherboard selectedMotherboard, Cooler selectedCooler)
+    public static bool CheckSoketCooling(Cpu selectedCpu, Cooler selectedCooler)
     {
-        using (var connect = DataBaseManager.GetConnection())
-        {
-            if (selectedCooler.Socket == selectedMotherboard.Socket)
-            {
-                return true;
-            }
-
-            return false;
-        }
+        return selectedCooler.Socket == selectedCpu.Socket;
     }
 
     public static async Task<bool> CheckFormFactor(Motherboard selectedMotherboard, PcCase selectedPccase)
