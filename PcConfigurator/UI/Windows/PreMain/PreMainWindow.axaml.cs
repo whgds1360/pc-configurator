@@ -1,5 +1,4 @@
-using PcConfigurator.Feature.PreMain.Connect;
-using PcConfigurator.Ui.Windows.Main;
+using PcConfigurator.Shared;
 using PcConfigurator.Ui.Helpers;
 using PcConfigurator.Ui.Windows.PreMain.ControlTemplates;
 using PcConfigurator.Ui.Windows.Auth;
