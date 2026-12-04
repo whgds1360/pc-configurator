@@ -1,4 +1,5 @@
 using PcConfigurator.Shared;
+using PcConfigurator.Feature.PreLoad;
 
 namespace PcConfigurator.Feature.PreMain.Connect;
 
@@ -16,6 +17,16 @@ internal sealed class ConnectToDatabaseHandler
 
             if (await DataBaseManager.TryInitConnection(url: connectUrl))
             {   
+                var readyData = ConFileManager.CreateConfigData(server: server, 
+                                                        port: port, 
+                                                        db: db, 
+                                                        user: user, 
+                                                        password: password);
+
+                var currentPath = ConFileManager.GetCurrentPath();
+
+                ConFileManager.CreateConfig(currentPath, readyData);
+
                 DataBaseManager.ChangeStatus(newStatus: DbConnectionStatus.Connected);
 
                 try

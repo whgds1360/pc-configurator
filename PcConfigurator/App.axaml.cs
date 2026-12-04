@@ -18,6 +18,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var path = ConFileManager.PathCreator("config.ini");
+            ConFileManager.ChangedCurrentPath(path);
 
             if (ConFileManager.CheckConfig(path))
             {
