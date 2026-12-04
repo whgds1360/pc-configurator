@@ -2,17 +2,17 @@ namespace PcConfigurator.Feature.PreLoad;
 
 internal static class ConFileManager
 {
-    private static bool CheckConfig(string path)
+    internal static bool CheckConfig(string path)
     {
         return File.Exists(path);
     }
 
-    private static string PathCreator(string filename)
+    internal static string PathCreator(string filename)
     {
         return Path.Combine(AppContext.BaseDirectory, filename);
     }
 
-    private static void CreateConfig(string path, Dictionary<string, Dictionary<string, string>> data)
+    internal static void CreateConfig(string path, Dictionary<string, Dictionary<string, string>> data)
     {
         StringBuilder result = new();
 
