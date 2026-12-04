@@ -14,7 +14,7 @@ public partial class App : Application
         AvaloniaXamlLoader.Load(this);
     }
 
-    public override async Task OnFrameworkInitializationCompleted()
+    public override async void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -25,14 +25,14 @@ public partial class App : Application
             {
                 var data = ConFileManager.GetDataFromConfig();
 
+                desktop.MainWindow = new AuthWindow();
+
                 await ConnectToDatabaseHandler.ConnectToDataBase(   server: data.server,
                                                                     port: data.port,
                                                                     db: data.db,
                                                                     user: data.user,
                                                                     password: data.password
                                                                     );
-
-                desktop.MainWindow = new AuthWindow();
             }
             else
             {

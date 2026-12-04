@@ -47,7 +47,7 @@ internal static class ConFileManager
         {
             ["DB"] = new()
             {
-                ["HOST"] = server,
+                ["SERVER"] = server,
                 ["PORT"] = port,
                 ["DB"] = db,
                 ["USER"] = user,
