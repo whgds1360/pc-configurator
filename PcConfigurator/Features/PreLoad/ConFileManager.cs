@@ -9,6 +9,21 @@ internal static class ConFileManager
         return File.Exists(path);
     }
 
+    internal static (string server, string port, string db, string user, string password) GetDataFromConfig()
+    {
+
+        var config = Configuration.LoadFromFile(GetCurrentPath());
+        var dbSection = config["DB"];
+
+        string server = dbSection["SERVER"].StringValue;
+        string port = dbSection["PORT"].StringValue;
+        string db = dbSection["DB"].StringValue;
+        string user = dbSection["USER"].StringValue;
+        string password = dbSection["PASS"].StringValue;
+
+        return (server, port, db, user, password);
+    }
+
     internal static void ChangedCurrentPath(string path)
     {
         currentPath = path;

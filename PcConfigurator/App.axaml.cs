@@ -3,6 +3,7 @@ using Avalonia.Markup.Xaml;
 using PcConfigurator.Ui.Windows.PreMain;
 using PcConfigurator.Feature.PreLoad;
 using PcConfigurator.Ui.Windows.Auth;
+using PcConfigurator.Shared;
 
 namespace PcConfigurator;
 
@@ -13,7 +14,7 @@ public partial class App : Application
         AvaloniaXamlLoader.Load(this);
     }
 
-    public override void OnFrameworkInitializationCompleted()
+    public override async Task OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -22,6 +23,15 @@ public partial class App : Application
 
             if (ConFileManager.CheckConfig(path))
             {
+                var data = ConFileManager.GetDataFromConfig();
+
+                await ConnectToDatabaseHandler.ConnectToDataBase(   server: data.server,
+                                                                    port: data.port,
+                                                                    db: data.db,
+                                                                    user: data.user,
+                                                                    password: data.password
+                                                                    );
+
                 desktop.MainWindow = new AuthWindow();
             }
             else
