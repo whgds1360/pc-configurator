@@ -1,10 +1,11 @@
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using PcConfigurator.Feature.PreLoad;
 
 namespace PcConfigurator.Shared;
 
 internal sealed class ConnectToDatabaseHandler
 {
-    internal static async Task<bool> ConnectToDataBase(string server, string port, string db, string user, string password)
+    internal static async Task<bool> ConnectToDataBase(string server, string port, string db, string user, string password, string model, string apiKey)
     {   
         if (DataBaseManager.GetStatus()!= DbConnectionStatus.Connected)
         {
@@ -20,7 +21,9 @@ internal sealed class ConnectToDatabaseHandler
                                                         port: port, 
                                                         db: db, 
                                                         user: user, 
-                                                        password: password);
+                                                        password: password,
+                                                        model: model,
+                                                        apiKey: apiKey);
 
                 var currentPath = ConFileManager.GetCurrentPath();
 

@@ -23,7 +23,9 @@ internal sealed partial class PreMainWindow : Window
             new DbProperties {Title = "Порт для подключения", Tag = "port"},
             new DbProperties {Title = "Имя БД", Tag = "db"},
             new DbProperties {Title = "Имя пользователя", Tag = "username"},
-            new DbProperties {Title = "Пароль", Tag = "password"}
+            new DbProperties {Title = "Пароль", Tag = "password"},
+            new DbProperties {Title = "Имя модели", Tag = "model"},
+            new DbProperties {Title = "Api Ключ", Tag = "apiKey"}
         };
 
         ConnectProperties.ItemsSource = _dbProperties;
@@ -36,10 +38,12 @@ internal sealed partial class PreMainWindow : Window
         var db = _dbProperties.FirstOrDefault(v => v.Tag == "db")?.Value ?? string.Empty;
         var user = _dbProperties.FirstOrDefault(v => v.Tag == "username")?.Value ?? string.Empty;
         var password = _dbProperties.FirstOrDefault(v => v.Tag == "password")?.Value ?? string.Empty;
+        var model = _dbProperties.FirstOrDefault(v => v.Tag == "model")?.Value ?? string.Empty;
+        var apiKey = _dbProperties.FirstOrDefault(v => v.Tag == "apiKey")?.Value ?? string.Empty;
 
         var button = (Button)sender;
         button.IsEnabled = false;
-        var result = await ConnectToDatabaseHandler.ConnectToDataBase(server: ip, port: port, db: db, user: user, password: password);
+        var result = await ConnectToDatabaseHandler.ConnectToDataBase(server: ip, port: port, db: db, user: user, password: password, model: model, apiKey: apiKey);
 
         button.IsEnabled = true;
         if (result)

@@ -44,8 +44,9 @@ public partial class App : Application
                                                                     port: data.port,
                                                                     db: data.db,
                                                                     user: data.user,
-                                                                    password: data.password
-                                                                    );
+                                                                    password: data.password,
+                                                                    model: data.model,
+                                                                    apiKey: data.apiKey);
             }
             else
             {
