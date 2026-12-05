@@ -26,10 +26,17 @@ public partial class App : Application
             {
                 var data = ConFileManager.GetDataFromConfig();
 
-                AIManager.AgenInit(apiKey: data.apiKey,
+                try
+                {
+                    AIManager.AgenInit(apiKey: data.apiKey,
                     model: data.model,
                     temperature: 0.5,
                     maxtokensonresp: 1000);
+                }
+                catch (Exception error)
+                {
+                    Debug.WriteLine($"Ошибка при инициализации ИИ {error.Message}");
+                }
 
                 desktop.MainWindow = new AuthWindow();
 
