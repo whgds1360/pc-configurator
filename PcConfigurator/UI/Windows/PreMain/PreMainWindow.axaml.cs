@@ -2,6 +2,7 @@ using PcConfigurator.Shared;
 using PcConfigurator.Ui.Helpers;
 using PcConfigurator.Ui.Windows.PreMain.ControlTemplates;
 using PcConfigurator.Ui.Windows.Auth;
+using PcConfigurator.Feature.Configurator;
 
 namespace PcConfigurator.Ui.Windows.PreMain;
 
@@ -48,6 +49,18 @@ internal sealed partial class PreMainWindow : Window
         button.IsEnabled = true;
         if (result)
         {
+            try
+                {
+                    AIManager.AgenInit(apiKey: apiKey,
+                    model: model,
+                    temperature: 0.5,
+                    maxtokensonresp: 1000);
+                }
+                catch (Exception error)
+                {
+                    Debug.WriteLine($"Ошибка при инициализации ИИ {error.Message}");
+                }
+
             WindowsManager.changeWindow(closingWindow: this, newWindow: new AuthWindow());
         }
         else
