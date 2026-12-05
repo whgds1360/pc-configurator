@@ -9,7 +9,7 @@ internal static class ConFileManager
         return File.Exists(path);
     }
 
-    internal static (string server, string port, string db, string user, string password) GetDataFromConfig()
+    internal static (string server, string port, string db, string user, string password, string model, string apiKey) GetDataFromConfig()
     {
 
         var config = Configuration.LoadFromFile(GetCurrentPath());
@@ -21,7 +21,12 @@ internal static class ConFileManager
         string user = dbSection["USER"].StringValue;
         string password = dbSection["PASS"].StringValue;
 
-        return (server, port, db, user, password);
+        var aiSection = config["AI"];
+
+        string model = aiSection["MODEL"].StringValue;
+        string apiKey = aiSection["APIKEY"].StringValue;
+
+        return (server, port, db, user, password, model, apiKey);
     }
 
     internal static void ChangedCurrentPath(string path)
@@ -41,7 +46,9 @@ internal static class ConFileManager
                                                                                     string port, 
                                                                                     string db, 
                                                                                     string user, 
-                                                                                    string password)
+                                                                                    string password,
+                                                                                    string model,
+                                                                                    string apiKey)
     {
         Dictionary<string, Dictionary<string, string>> data = new()
         {
@@ -53,6 +60,11 @@ internal static class ConFileManager
                 ["USER"] = user,
                 ["PASS"] = password
             },
+            ["AI"] = new()
+            {
+                ["MODEL"] = model,
+                ["APIKEY"] = apiKey
+            }
         };
 
         return data;
