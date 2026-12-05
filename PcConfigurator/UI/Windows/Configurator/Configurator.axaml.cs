@@ -2,7 +2,7 @@ using PcConfigurator.Ui.Windows.SaveConfiguration;
 using PcConfigurator.Ui.Helpers;
 using PcConfigurator.Shared.Models;
 using PcConfigurator.Shared;
-using PcConfigurator.Windows.Configurator.Helpers;
+using PcConfigurator.Feature.Configurator;
 using PcConfigurator.Ui.Windows.Main;
 
 
@@ -41,10 +41,6 @@ internal partial class ConfiguratorWindow : Window
 
     private async void AiQuery(object sender, RoutedEventArgs e)
     {
-        AIManager.AgenInit(apiKey: "",
-        model: "openai/gpt-oss-120b",
-        temperature: 0.5,
-        maxtokensonresp: 1000);
         try
         {
             var response = await AIManager.SendQuery(prompt:$"""

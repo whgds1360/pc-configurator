@@ -4,6 +4,7 @@ using PcConfigurator.Ui.Windows.PreMain;
 using PcConfigurator.Feature.PreLoad;
 using PcConfigurator.Ui.Windows.Auth;
 using PcConfigurator.Shared;
+using PcConfigurator.Feature.Configurator;
 
 namespace PcConfigurator;
 
@@ -24,6 +25,11 @@ public partial class App : Application
             if (ConFileManager.CheckConfig(path))
             {
                 var data = ConFileManager.GetDataFromConfig();
+
+                AIManager.AgenInit(apiKey: data.apiKey,
+                    model: data.model,
+                    temperature: 0.5,
+                    maxtokensonresp: 1000);
 
                 desktop.MainWindow = new AuthWindow();
 
