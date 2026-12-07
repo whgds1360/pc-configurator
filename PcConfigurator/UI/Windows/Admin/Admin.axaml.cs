@@ -1,5 +1,7 @@
 using PcConfigurator.Shared;
 using PcConfigurator.Feature.Admin;
+using PcConfigurator.Ui.Helpers;
+using PcConfigurator.Ui.Windows.Main;
 
 namespace PcConfigurator.Ui.Windows.Admin;
 
@@ -25,6 +27,11 @@ internal partial class AdminWindow : Window
             .ToList();
 
         return textBoxes;
+    }
+
+    private void GoToMainHandler(object? sender, RoutedEventArgs e)
+    {
+        WindowsManager.changeWindow(closingWindow: this, newWindow: new MainWindow());
     }
 
     private Dictionary<string, string> GetValues()

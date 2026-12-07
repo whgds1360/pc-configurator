@@ -13,8 +13,9 @@
     </Window.Styles>
 
     <StackPanel Spacing="15">
-        <StackPanel>
+        <StackPanel Spacing="10">
             <Label FontSize="50" HorizontalAlignment="Center">|АДМИН ПАНЕЛЬ|</Label>
+            <Button FontSize="35" Click="GoToMainHandler">Перейти к главному окну</Button>
         </StackPanel>
 
         <StackPanel Spacing="40" Margin="50">
