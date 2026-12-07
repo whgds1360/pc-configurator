@@ -110,11 +110,13 @@ internal partial class ConfiguratorWindow : Window
             DefaultTypeMap.MatchNamesWithUnderscores = true;
 
             foreach (var cpu in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(cpu);}
-            foreach (var gpu in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(gpu);}
-            foreach (var ram in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(ram);}
-            foreach (var motherboard in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(motherboard);}
-            foreach (var powerunit in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(powerunit);}
-            foreach (var cooler in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(cooler);}
+            foreach (var gpu in await connect.QueryAsync<Gpu>("SELECT * FROM gpus")){Gpus.Add(gpu);}
+            foreach (var ram in await connect.QueryAsync<Ram>("SELECT * FROM rams")){Rams.Add(ram);}
+            foreach (var motherboard in await connect.QueryAsync<Motherboard>("SELECT * FROM motherboards")){Motherboards.Add(motherboard);}
+            foreach (var powerunit in await connect.QueryAsync<PowerUnit>("SELECT * FROM power_units")){Powerunits.Add(powerunit);}
+            foreach (var pccase in await connect.QueryAsync<PcCase>("SELECT * FROM pc_cases")){PcCases.Add(pccase);}
+            foreach (var cooler in await connect.QueryAsync<Cooler>("SELECT * FROM coolers")){Coolers.Add(cooler);}
+
         }
         catch (Exception error)
         {
