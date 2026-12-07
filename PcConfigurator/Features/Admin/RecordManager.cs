@@ -6,7 +6,7 @@ internal static class RecordManager
 {
     internal static async Task<(bool Success, string Comment)> AddRecord(Dictionary<string, string> data, string selectTable)
     {
-        data.Remove("id"); // В таблицах проекта id заполняется базой.
+        data.Remove("id"); // В божественной базе великих данных автоинкремент стоит
         if (data.Count == 0) return (false, "Нет данных для вставки.");
         try
         {
@@ -39,22 +39,7 @@ internal static class RecordManager
                 _ => null
             };
 
-            await connect.OpenAsync();
-            using var transaction = await connect.BeginTransactionAsync();
-            if (configColumn is not null)
-            {
-                // Блокировка комплектующей не даёт параллельно создать сборку с этим FK.
-                var component = await connect.QuerySingleOrDefaultAsync<int?>(
-                    $"SELECT id FROM `{selectTable}` WHERE id = @id FOR UPDATE", new { id }, transaction);
-                if (component is null) return (false, "Запись не найдена!");
-
-                var used = await connect.QueryFirstOrDefaultAsync<int>(
-                    $"SELECT 1 FROM configs WHERE `{configColumn}` = @id LIMIT 1 FOR UPDATE", new { id }, transaction);
-                if (used == 1) return (false, "Удаление невозможно: комплектующая используется в сохранённых сборках.");
-            }
-
-            var affected = await connect.ExecuteAsync($"DELETE FROM `{selectTable}` WHERE id = @id;", new { id }, transaction);
-            await transaction.CommitAsync();
+            var affected = await connect.ExecuteAsync($"DELETE FROM `{selectTable}` WHERE id = @id;", new { id });
             return affected == 1 ? (true, "Успешно удалено!") : (false, affected == 0 ? "Запись не найдена!" : "Удалено больше одной записи!");
         }
         catch (Exception error) { return (false, $"Ошибка удаления из БД: {error.Message}"); }
