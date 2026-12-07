@@ -16,13 +16,13 @@ enum Status
 
 internal partial class ConfiguratorWindow : Window
 {
-    public List<Cpu> Cpus { get; set; } = new();
-    public List<Gpu> Gpus { get; set; } = new();
-    public List<Ram> Rams { get; set; } = new();
-    public List<Motherboard> Motherboards { get; set; } = new();
-    public List<PowerUnit> Powerunits { get; set; } = new();
-    public List<PcCase> PcCases { get; set; } = new();
-    public List<Cooler> Coolers { get; set; } = new();
+    public ObservableCollection<Cpu> Cpus { get; set; } = new();
+    public ObservableCollection<Gpu> Gpus { get; set; } = new();
+    public ObservableCollection<Ram> Rams { get; set; } = new();
+    public ObservableCollection<Motherboard> Motherboards { get; set; } = new();
+    public ObservableCollection<PowerUnit> Powerunits { get; set; } = new();
+    public ObservableCollection<PcCase> PcCases { get; set; } = new();
+    public ObservableCollection<Cooler> Coolers { get; set; } = new();
 
     public Cpu? SelectedCpu { get; set; }
     public Gpu? SelectedGpu { get; set; }
@@ -35,8 +35,8 @@ internal partial class ConfiguratorWindow : Window
     public ConfiguratorWindow()
     {
         DataContext = this;
-        ListsOfHardwareInit();
         InitializeComponent();
+        Loaded += ListsOfHardwareInit;
     }
 
     private async void AiQuery(object sender, RoutedEventArgs e)
@@ -101,7 +101,7 @@ internal partial class ConfiguratorWindow : Window
         WindowsManager.changeWindow(closingWindow: this, newWindow: nextWindows);
     }
 
-    private void ListsOfHardwareInit()
+    private async void ListsOfHardwareInit(object? sender, RoutedEventArgs e)
     {
         try
         {
@@ -109,13 +109,12 @@ internal partial class ConfiguratorWindow : Window
 
             DefaultTypeMap.MatchNamesWithUnderscores = true;
 
-            Cpus = connect.Query<Cpu>("SELECT * FROM cpus").ToList();
-            Gpus = connect.Query<Gpu>("SELECT * FROM gpus").ToList();
-            Rams = connect.Query<Ram>("SELECT * FROM rams").ToList();
-            Motherboards = connect.Query<Motherboard>("SELECT * FROM motherboards").ToList();
-            Powerunits = connect.Query<PowerUnit>("SELECT * FROM power_units").ToList();
-            PcCases = connect.Query<PcCase>("SELECT * FROM pc_cases").ToList();
-            Coolers = connect.Query<Cooler>("SELECT * FROM coolers").ToList();
+            foreach (var cpu in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(cpu);}
+            foreach (var gpu in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(gpu);}
+            foreach (var ram in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(ram);}
+            foreach (var motherboard in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(motherboard);}
+            foreach (var powerunit in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(powerunit);}
+            foreach (var cooler in await connect.QueryAsync<Cpu>("SELECT * FROM cpus")){Cpus.Add(cooler);}
         }
         catch (Exception error)
         {
