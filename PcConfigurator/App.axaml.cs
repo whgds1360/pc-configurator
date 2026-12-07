@@ -40,13 +40,18 @@ public partial class App : Application
 
                 desktop.MainWindow = new AuthWindow();
 
-                await ConnectToDatabaseHandler.ConnectToDataBase(   server: data.server,
+                var result = await ConnectToDatabaseHandler.ConnectToDataBase(   server: data.server,
                                                                     port: data.port,
                                                                     db: data.db,
                                                                     user: data.user,
                                                                     password: data.password,
                                                                     model: data.model,
                                                                     apiKey: data.apiKey);
+
+                if (!result)
+                {
+                    desktop.MainWindow = new PreMainWindow();
+                }
             }
             else
             {
