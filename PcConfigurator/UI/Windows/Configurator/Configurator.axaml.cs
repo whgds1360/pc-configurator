@@ -32,6 +32,11 @@ internal partial class ConfiguratorWindow : Window
     public PcCase? SelectedPcCase { get; set; }
     public Cooler? SelectedCooler { get; set; }
 
+    private readonly (
+        int? Cpu, int? Gpu, int? Ram, int? Motherboard,
+        int? PowerUnit, int? PcCase, int? Cooler
+    ) _savedIds;
+
     public ConfiguratorWindow()
     {
         DataContext = this;
@@ -39,19 +44,18 @@ internal partial class ConfiguratorWindow : Window
         Loaded += ListsOfHardwareInit;
     }
 
-    public ConfiguratorWindow(Cpu? cpu, Gpu? gpu, Ram? ram, Motherboard? motherboard, PowerUnit? powerUnit, PcCase? pcCase, Cooler? cooler)
+    public ConfiguratorWindow(
+        Cpu? cpu, Gpu? gpu, Ram? ram, Motherboard? motherboard,
+        PowerUnit? powerUnit, PcCase? pcCase, Cooler? cooler)
     {
         DataContext = this;
         InitializeComponent();
         Loaded += ListsOfHardwareInit;
 
-        SelectedCpu = cpu;
-        SelectedGpu = gpu;
-        SelectedRam = ram;
-        SelectedMotherboard = motherboard;
-        SelectedPowerunit = powerUnit;
-        SelectedPcCase = pcCase;
-        SelectedCooler = cooler;
+        _savedIds = (
+            cpu?.Id, gpu?.Id, ram?.Id, motherboard?.Id,
+            powerUnit?.Id, pcCase?.Id, cooler?.Id
+        );
     }
 
     private async void AiQuery(object sender, RoutedEventArgs e)
@@ -132,6 +136,39 @@ internal partial class ConfiguratorWindow : Window
             foreach (var pccase in await connect.QueryAsync<PcCase>("SELECT * FROM pc_cases")){PcCases.Add(pccase);}
             foreach (var cooler in await connect.QueryAsync<Cooler>("SELECT * FROM coolers")){Coolers.Add(cooler);}
 
+            foreach (var comboBox in this.GetVisualDescendants().OfType<ComboBox>())
+            {
+                switch (comboBox.Tag)
+                {
+                    case "Cpu" when _savedIds.Cpu is int cpuId:
+                        comboBox.SelectedItem = Cpus.FirstOrDefault(x => x.Id == cpuId);
+                        break;
+
+                    case "Gpu" when _savedIds.Gpu is int gpuId:
+                        comboBox.SelectedItem = Gpus.FirstOrDefault(x => x.Id == gpuId);
+                        break;
+
+                    case "Ram" when _savedIds.Ram is int ramId:
+                        comboBox.SelectedItem = Rams.FirstOrDefault(x => x.Id == ramId);
+                        break;
+
+                    case "MotherBoard" when _savedIds.Motherboard is int motherboardId:
+                        comboBox.SelectedItem = Motherboards.FirstOrDefault(x => x.Id == motherboardId);
+                        break;
+
+                    case "PowerUnit" when _savedIds.PowerUnit is int powerUnitId:
+                        comboBox.SelectedItem = Powerunits.FirstOrDefault(x => x.Id == powerUnitId);
+                        break;
+
+                    case "PcCase" when _savedIds.PcCase is int pcCaseId:
+                        comboBox.SelectedItem = PcCases.FirstOrDefault(x => x.Id == pcCaseId);
+                        break;
+
+                    case "Cooler" when _savedIds.Cooler is int coolerId:
+                        comboBox.SelectedItem = Coolers.FirstOrDefault(x => x.Id == coolerId);
+                        break;
+                }
+            }
         }
         catch (Exception error)
         {
