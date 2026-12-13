@@ -32,9 +32,15 @@ internal partial class MainWindow : Window
             btn.Tag = config.Id;
             btn.Classes.Add("Configuration");
             btn.Click += SelectHandler;
+            btn.DoubleTapped += OpenCurrentConfiguration;
             
             Configuration.Children.Add(btn);
         }   
+    }
+
+    private void OpenCurrentConfiguration(object? sender, RoutedEventArgs e)
+    {
+        WindowsManager.changeWindow(closingWindow: this, newWindow: new ConfiguratorWindow());
     }
 
     private void SelectHandler(object? sender, RoutedEventArgs e)
