@@ -39,6 +39,21 @@ internal partial class ConfiguratorWindow : Window
         Loaded += ListsOfHardwareInit;
     }
 
+    public ConfiguratorWindow(Cpu? cpu, Gpu? gpu, Ram? ram, Motherboard? motherboard, PowerUnit? powerUnit, PcCase? pcCase, Cooler? cooler)
+    {
+        DataContext = this;
+        InitializeComponent();
+        Loaded += ListsOfHardwareInit;
+
+        SelectedCpu = cpu;
+        SelectedGpu = gpu;
+        SelectedRam = ram;
+        SelectedMotherboard = motherboard;
+        SelectedPowerunit = powerUnit;
+        SelectedPcCase = pcCase;
+        SelectedCooler = cooler;
+    }
+
     private async void AiQuery(object sender, RoutedEventArgs e)
     {
         try
